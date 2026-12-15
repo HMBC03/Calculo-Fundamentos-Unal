@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matemáticas UNAL · Cálculo Diferencial y Fundamentos de Matemáticas</title>
+  <meta name="description" content="Contenidos, ruta semanal y materiales descargables de Cálculo Diferencial y Fundamentos de Matemáticas. Plan de estudios alineado con el índice oficial de la FCEN y la ruta 2027-1.">
+  <meta name="theme-color" content="#f6f4ef">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/favicon.svg?v=2" color="#1d4ed8">
+  <link rel="apple-touch-icon" href="assets/favicon.svg?v=2">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('unal-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0d0b' : '#f6f4ef');
+      } catch (error) { /* sin almacenamiento */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="home-page" data-page="inicio">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Matemáticas UNAL — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 23c4-1 6-4 8-9s4-7 10-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="9.5" cy="10" r="1.7" fill="currentColor"/><circle cx="23.5" cy="22" r="1.7" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Matemáticas</strong>
+          <small>Cálculo y Fundamentos · UNAL</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html" class="is-active" aria-current="page">Inicio</a>
+        <a href="calculo.html"><span class="nav-dot dot-calculo" aria-hidden="true"></span>Cálculo Diferencial</a>
+        <a href="fundamentos.html"><span class="nav-dot dot-fundamentos" aria-hidden="true"></span>Fundamentos</a>
+        <a class="nav-repo" href="https://github.com/HMBC03/Calculo-Fundamentos-Unal" target="_blank" rel="noopener">Repositorio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="home-hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Universidad Nacional de Colombia · 2027-1</p>
+            <h1>Temario: Fundamentos de matemáticas y cálculo diferencial</h1>
+            <p class="lead">Contenidos, plan semanal y materiales descargables de <strong>Cálculo Diferencial</strong> y <strong>Fundamentos de Matemáticas</strong>, organizados para prepararte.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="calculo.html">Explorar Cálculo Diferencial
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="fundamentos.html">Explorar Fundamentos</a>
+            </div>
+           
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="study-card">
+              <div class="study-card-top">
+                <span class="study-dots"><i></i><i></i><i></i></span>
+                <span class="study-label">Ruta 2027-1</span>
+              </div>
+              <div class="study-graph">
+                <svg viewBox="0 0 360 170">
+                  <defs>
+                    <linearGradient id="studyFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#3b82f6" stop-opacity=".28"/>
+                      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="studyLine" x1="0" y1="1" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#1d4ed8"/>
+                      <stop offset="100%" stop-color="#60a5fa"/>
+                    </linearGradient>
+                  </defs>
+                  <g stroke="currentColor" stroke-opacity=".08" stroke-width="1">
+                    <line x1="30" y1="30" x2="340" y2="30"/><line x1="30" y1="70" x2="340" y2="70"/><line x1="30" y1="110" x2="340" y2="110"/><line x1="30" y1="150" x2="340" y2="150"/>
+                    <line x1="70" y1="15" x2="70" y2="160"/><line x1="140" y1="15" x2="140" y2="160"/><line x1="210" y1="15" x2="210" y2="160"/><line x1="280" y1="15" x2="280" y2="160"/>
+                  </g>
+                  <line x1="30" y1="150" x2="340" y2="150" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/>
+                  <line x1="50" y1="15" x2="50" y2="158" stroke="currentColor" stroke-opacity=".3" stroke-width="1.5"/>
+                  <path d="M50 140 Q 170 -10 330 140 L 330 150 L 50 150 Z" fill="url(#studyFill)"/>
+                  <path d="M50 140 Q 170 -10 330 140" fill="none" stroke="url(#studyLine)" stroke-width="4" stroke-linecap="round"/>
+                  <line x1="92" y1="118" x2="172" y2="66" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 5"/>
+                  <circle cx="132" cy="92" r="5.5" fill="#f59e0b" stroke="var(--surface)" stroke-width="2.5"/>
+                  <text x="178" y="62" style="fill: var(--amber)" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">f'(x)</text>
+                  <text x="322" y="164" fill="currentColor" fill-opacity=".45" font-family="ui-monospace, Consolas, monospace" font-size="11">x</text>
+                  <text x="36" y="26" fill="currentColor" fill-opacity=".45" font-family="ui-monospace, Consolas, monospace" font-size="11">y</text>
+                </svg>
+              </div>
+              <div class="study-list">
+                <div class="study-row">
+                  <span class="study-badge blue">C</span>
+                  <div><strong>Límites y derivadas</strong><small>Semana 5 · Cálculo Diferencial</small></div>
+                  <span class="study-check">✓</span>
+                </div>
+                <div class="study-row">
+                  <span class="study-badge teal">F</span>
+                  <div><strong>Métodos de demostración</strong><small>Semana 4 · Fundamentos</small></div>
+                  <span class="study-check">✓</span>
+                </div>
+                <div class="study-row">
+                  <span class="study-badge blue">C</span>
+                  <div><strong>Aplicaciones de la derivada</strong><small>Semana 18 · Cálculo Diferencial</small></div>
+                  <span class="study-pending"></span>
+                </div>
+              </div>
+            </div>
+            <span class="floating-chip chip-1">∫ f'(x) dx</span>
+            <span class="floating-chip chip-2">∀ x ∈ A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cursos -->
+    <section class="section" id="cursos">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Contenidos</p>
+          <h2>Segmentación temática</h2>
+          <p>Cada curso tiene su temario detallado, materiales descargables y bibliografía. Los temas están alineados con el índice oficial de la Facultad de Ciencias.</p>
+        </div>
+
+        <div class="course-grid">
+          <article class="course-card course-card--calculo reveal">
+            <div class="course-card-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15.5c2.6-1 3.6-6.5 6.2-6.5s3.4 5 5.8 4.2"/><circle cx="16.8" cy="17.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              </span>
+              <span class="course-code">Preparatorio</span>
+            </div>
+            <div class="course-cover">
+              <img class="illus illus-light" src="assets/ilustraciones/cover-calculo.svg" alt="" aria-hidden="true" loading="lazy" width="187" height="150">
+              <img class="illus illus-dark" src="assets/ilustraciones/cover-calculo-dark.svg" alt="" aria-hidden="true" loading="lazy" width="187" height="150">
+            </div>
+            <h3>Cálculo Diferencial</h3>
+            <p>Límites, derivadas y aplicaciones.</p>
+            <p>Incluye un repaso previo de precálculo, el programa oficial y seis talleres descargables.</p>
+            <ul class="course-facts">
+              <li><strong data-course-stat="calculo-units">5</strong> unidades</li>
+              <li><strong data-course-stat="calculo-topics">35</strong> temas</li>
+              <li><strong data-course-stat="calculo-pdfs">7</strong> PDF</li>
+            </ul>
+            <a class="course-link" href="calculo.html">Ver contenidos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+
+          <article class="course-card course-card--fundamentos reveal">
+            <div class="course-card-top">
+              <span class="course-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.5" cy="12" r="6.5"/><circle cx="14.5" cy="12" r="6.5"/><path d="M12 8.2a4.6 4.6 0 0 0 0 7.6"/></svg>
+              </span>
+              <span class="course-code">Preparatorio</span>
+            </div>
+            <div class="course-cover">
+              <img class="illus illus-light" src="assets/ilustraciones/cover-fundamentos.svg" alt="" aria-hidden="true" loading="lazy" width="343" height="251">
+              <img class="illus illus-dark" src="assets/ilustraciones/cover-fundamentos-dark.svg" alt="" aria-hidden="true" loading="lazy" width="343" height="251">
+            </div>
+            <h3>Fundamentos de Matemáticas</h3>
+            <p>Lógica, conjuntos, relaciones y funciones.</p>
+            <p>Se explica el lenguaje y herramientas para escribir demostraciones, incluye notas del profesor <a href="https://www.gonzalomedina.com/bio">Gonzalo Medina Arellano</a> y el Book of Proof.</p>
+            <ul class="course-facts">
+              <li><strong data-course-stat="fundamentos-units">4</strong> unidades</li>
+              <li><strong data-course-stat="fundamentos-topics">31</strong> temas</li>
+              <li><strong data-course-stat="fundamentos-pdfs">1</strong> PDF</li>
+            </ul>
+            <a class="course-link" href="fundamentos.html">Ver contenidos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona sección -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="heading-illus">
+          <div class="section-heading">
+            <p class="eyebrow">Guia de uso</p>
+            <h2>Los contenidos siguen la guia de los indices oficiales</h2>
+            <p>En cada temario encontrará el indice inspirado por los contenidos oficiales de la facultad, evite saltarlos de tal modo que logre un aprendizaje coherente. </p>
+          </div>
+          <div class="heading-illus-art">
+            <img class="illus illus-light" src="assets/ilustraciones/plan.svg" alt="" aria-hidden="true" loading="lazy" width="145" height="152">
+            <img class="illus illus-dark" src="assets/ilustraciones/plan-dark.svg" alt="" aria-hidden="true" loading="lazy" width="145" height="152">
+          </div>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+            </span>
+            <h3>Plan de estudios</h3>
+            <p>Corresponde al temario detallado con la referencia en el índice oficial de la FCEN, el texto base y la semana sugerida. Incluye las notas de ajuste entre el plan y el índice.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/></svg>
+            </span>
+            <h3>Ruta 2027-1</h3>
+            <p>Es una guia planificada que puede ayudarle a organizar su estudio, el recurso <b>es un preparatorio</b> por lo que su utilidad dependerá de su compromiso y dedicación.</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>
+            </span>
+            <h3>Avance y seguimiento</h3>
+            <p>Permite marcar cada tema con un estado. Estos datos se guardan solo en este navegador, <b>por tanto solo solo estarán disponibles en ese dispositivo.</b></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="heading-illus">
+          <div class="section-heading">
+            <p class="eyebrow">Ruta orientativa</p>
+            <h2>Una ruta sugerida de preparación</h2>
+            <p>Esta ruta es una orientación, no un cronograma oficial. Está pensada para empezar alrededor de un mes antes de clases y llegar con dominio de los temas principales. Ajústala a tu propio ritmo.</p>
+          </div>
+          <div class="heading-illus-art">
+            <img class="illus illus-light" src="assets/ilustraciones/ruta.svg" alt="" aria-hidden="true" loading="lazy" width="214" height="151">
+            <img class="illus illus-dark" src="assets/ilustraciones/ruta-dark.svg" alt="" aria-hidden="true" loading="lazy" width="214" height="151">
+          </div>
+        </div>
+
+        <ol class="timeline-strip">
+          <li class="timeline-item reveal">
+            <span class="timeline-week">Fase 1</span>
+            <strong>Arranque</strong>
+            <span class="timeline-date">Nivelación inicial</span>
+            <small>Repaso y nivelación de temas base antes de empezar las clases.</small>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-week">Fase 2</span>
+            <strong>Fundamentos</strong>
+            <span class="timeline-date">Bases del curso</span>
+            <small>Lógica, conjuntos, límites y continuidad.</small>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-week">Fase 3</span>
+            <strong>Temas avanzados</strong>
+            <span class="timeline-date">Profundización</span>
+            <small>Inducción, relaciones, derivadas y diferenciales.</small>
+          </li>
+          <li class="timeline-item reveal">
+            <span class="timeline-week">Fase 4</span>
+            <strong>Consolidación</strong>
+            <span class="timeline-date">Repaso final</span>
+            <small>Repaso integrado de los dos cursos antes de seguir el ritmo de clase.</small>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Empezar a estudiar</h2>
+            <p>La web esta pensada para ayudar a organizar las sesiones de estudio y seguir un ordenen de los cursos de Cálculo Diferencial y Fundamentos de Matemáticas.</p>
+          </div>
+          <img class="illus cta-art" src="assets/ilustraciones/cta-dark.svg" alt="" aria-hidden="true" loading="lazy" width="241" height="151">
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="calculo.html">Ir a Cálculo</a>
+            <a class="btn btn-outline-light" href="fundamentos.html">Ir a Fundamentos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Matemáticas UNAL — Inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 23c4-1 6-4 8-9s4-7 10-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="9.5" cy="10" r="1.7" fill="currentColor"/><circle cx="23.5" cy="22" r="1.7" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Matemáticas</strong>
+            <small>Cálculo y Fundamentos · UNAL</small>
+          </span>
+        </a>
+        <p>Sitio de apoyo académico para los cursos de Cálculo Diferencial y Fundamentos de Matemáticas.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Cursos</h3>
+        <a href="calculo.html">Cálculo Diferencial</a>
+        <a href="fundamentos.html">Fundamentos de Matemáticas</a>
+        <a href="#cursos">Volver a los cursos</a>
+      </div>
+      <div class="footer-col">
+        <h3>Enlaces oficiales</h3>
+        <a href="https://fcen.unal.edu.co/index.php?id=444" target="_blank" rel="noopener">Índice Cálculo · FCEN</a>
+        <a href="https://fcen.unal.edu.co/index.php?id=415" target="_blank" rel="noopener">Índice Fundamentos · FCEN</a>
+        <a href="https://github.com/HMBC03/Calculo-Fundamentos-Unal" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+            <p>© <span data-year>2026</span> Matemáticas UNAL · Héctor Manuel Beltrán Cifuentes · Guia no oficial</p>
+
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
