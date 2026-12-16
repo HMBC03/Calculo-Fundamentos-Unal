@@ -14,7 +14,7 @@ window.COURSE_DATA = {
     {
       "week": "S1",
       "dates": "4 ene – 10 ene",
-      "stage": "Arranque (antes de clases)",
+      "stage": "Conceptos previos",
       "stageKey": "arranque",
       "fundTopics": "Lógica: proposiciones, conectivos, tablas de verdad",
       "fundRef": "BoP 2.1–2.6 · UNAL L1–L2",
@@ -29,7 +29,7 @@ window.COURSE_DATA = {
     {
       "week": "S2",
       "dates": "11 ene – 17 ene",
-      "stage": "Arranque (antes de clases)",
+      "stage": "Conceptos previos",
       "stageKey": "arranque",
       "fundTopics": "Equivalencias lógicas, cuantificadores y negación",
       "fundRef": "BoP 2.7–2.10 · UNAL L2–L5",
@@ -44,7 +44,7 @@ window.COURSE_DATA = {
     {
       "week": "S3",
       "dates": "18 ene – 24 ene",
-      "stage": "Arranque (antes de clases)",
+      "stage": "Conceptos previos",
       "stageKey": "arranque",
       "fundTopics": "Conjuntos: operaciones, conjunto potencia, producto cartesiano",
       "fundRef": "BoP cap. 1 · UNAL L10–L13",
@@ -59,7 +59,7 @@ window.COURSE_DATA = {
     {
       "week": "S4",
       "dates": "25 ene – 31 ene",
-      "stage": "Arranque (antes de clases)",
+      "stage": "Conceptos previos",
       "stageKey": "arranque",
       "fundTopics": "Cómo escribir una demostración: demostración directa",
       "fundRef": "BoP cap. 4 · UNAL L6",
@@ -365,8 +365,6 @@ window.COURSE_DATA = {
           "Quices y trabajos individuales o grupales determinados por el profesor: 25 % restante.",
           "El último parcial se realiza en conjunto con todos los grupos y evalúa el último tercio del contenido del curso."
         ],
-        "coordinator": "Jeanneth Galeano Peñaloza",
-        "email": "jgaleanop@unal.edu.co",
         "pdf": "assets/materiales/calculo/programa-calculo-diferencial-2026-2s.pdf"
       },
       "official": {
@@ -1349,7 +1347,7 @@ window.COURSE_DATA = {
         ],
         "videos": {
           "label": "Ver videos del curso",
-          "url": "https://vimeo.com/showcase/3321550"
+          "url": "https://www.youtube.com/playlist?list=PLZ228TKfwQyAIMw2MVKmtjobkF0CuShD9"
         },
         "name": "Fundamentos de Matemáticas",
         "url": "https://fcen.unal.edu.co/index.php?id=415",
@@ -1866,10 +1864,10 @@ window.COURSE_DATA = {
         {
           "id": "videos",
           "title": "Videos del curso",
-          "subtitle": "Showcase de Vimeo · apoyo multimedia oficial",
+          "subtitle": "Playlist de YouTube · apoyo multimedia",
           "tag": "Multimedia",
-          "description": "Contenido de apoyo multimedia disponible desde el índice oficial de Fundamentos de Matemáticas (FCEN).",
-          "url": "https://vimeo.com/showcase/3321550",
+          "description": "Playlist de videos del curso de Fundamentos de Matemáticas en YouTube.",
+          "url": "https://www.youtube.com/playlist?list=PLZ228TKfwQyAIMw2MVKmtjobkF0CuShD9",
           "external": true,
           "buttonLabel": "Ver videos"
         },

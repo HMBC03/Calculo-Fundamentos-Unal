@@ -2536,13 +2536,6 @@ p {
   font-weight: 800;
 }
 
-.route-dates {
-  color: var(--muted);
-  font-size: .75rem;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
 .route-card {
   padding: 1.05rem 1.25rem;
   border: 1px solid var(--border);

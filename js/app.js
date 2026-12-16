@@ -642,11 +642,6 @@
       });
     }
 
-    var printButton = $('#print-plan');
-    if (printButton) {
-      printButton.addEventListener('click', function () { window.print(); });
-    }
-
     /* Ruta semanal */
     var courseRoute = data.route.filter(function (row) {
       return course.id === 'calculo' ? Boolean(row.calcTopics) : Boolean(row.fundTopics);
@@ -673,7 +668,6 @@
       return '<li class="route-item" data-stage="' + escapeHtml(row.stageKey) + '" data-exam="' + (row.exam ? 'true' : 'false') + '">' +
         '<div class="route-week">' +
           '<span class="route-week-badge">' + escapeHtml(row.week) + '</span>' +
-          '<span class="route-dates">' + escapeHtml(row.dates) + '</span>' +
         '</div>' +
         '<div class="route-card">' +
           '<div class="route-card-head">' + head + '</div>' +
