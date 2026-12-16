@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Página no encontrada · Matemáticas UNAL</title>
+  <meta name="description" content="La página que buscas no existe o cambió de dirección. Vuelve al inicio para explorar Cálculo Diferencial y Fundamentos de Matemáticas.">
+  <meta name="theme-color" content="#f6f4ef">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="mask-icon" href="assets/favicon.svg?v=2" color="#1d4ed8">
+  <link rel="apple-touch-icon" href="assets/favicon.svg?v=2">
+  <script>
+    // GitHub Pages sirve este 404 desde rutas arbitrarias del proyecto.
+    // Calculamos la raíz del sitio para que los enlaces relativos sigan funcionando.
+    (function () {
+      var marker = '/Calculo-Fundamentos-Unal/';
+      var path = window.location.pathname;
+      var index = path.indexOf(marker);
+      var base = index !== -1 ? path.slice(0, index + marker.length) : '/';
+      var tag = document.createElement('base');
+      tag.setAttribute('href', base);
+      document.head.appendChild(tag);
+    })();
+  </script>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('unal-theme');
+        var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#0e0d0b' : '#f6f4ef');
+      } catch (error) { /* sin almacenamiento */ }
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="404">
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Matemáticas UNAL — Inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 23c4-1 6-4 8-9s4-7 10-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="9.5" cy="10" r="1.7" fill="currentColor"/><circle cx="23.5" cy="22" r="1.7" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Matemáticas</strong>
+          <small>Cálculo y Fundamentos · UNAL</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="calculo.html"><span class="nav-dot dot-calculo" aria-hidden="true"></span>Cálculo Diferencial</a>
+        <a href="fundamentos.html"><span class="nav-dot dot-fundamentos" aria-hidden="true"></span>Fundamentos</a>
+        <a class="nav-repo" href="https://github.com/HMBC03/Calculo-Fundamentos-Unal" target="_blank" rel="noopener">Repositorio
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Cambiar tema">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container">
+      <section class="not-found">
+        <div>
+          <div class="not-found-art" aria-hidden="true">
+            <img class="illus illus-light" src="assets/ilustraciones/biblioteca.svg" alt="" width="255" height="151">
+            <img class="illus illus-dark" src="assets/ilustraciones/biblioteca-dark.svg" alt="" width="255" height="151">
+          </div>
+          <p class="eyebrow">Error 404</p>
+          <h1>404</h1>
+          <p>No encontramos esta página. Puede que el enlace haya cambiado o que el archivo ya no esté disponible.</p>
+          <div class="not-found-actions">
+            <a class="btn btn-primary" href="index.html">Volver al inicio
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="calculo.html">Cálculo Diferencial</a>
+            <a class="btn btn-ghost" href="fundamentos.html">Fundamentos</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="Matemáticas UNAL — Inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 23c4-1 6-4 8-9s4-7 10-7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="9.5" cy="10" r="1.7" fill="currentColor"/><circle cx="23.5" cy="22" r="1.7" fill="currentColor"/></svg>
+          </span>
+          <span class="brand-text">
+            <strong>Matemáticas</strong>
+            <small>Cálculo y Fundamentos · UNAL</small>
+          </span>
+        </a>
+        <p>Sitio de apoyo académico para los cursos de Cálculo Diferencial y Fundamentos de Matemáticas.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Cursos</h3>
+        <a href="calculo.html">Cálculo Diferencial</a>
+        <a href="fundamentos.html">Fundamentos de Matemáticas</a>
+        <a href="index.html#cursos">Volver a los cursos</a>
+      </div>
+      <div class="footer-col">
+        <h3>Enlaces oficiales</h3>
+        <a href="https://fcen.unal.edu.co/index.php?id=444" target="_blank" rel="noopener">Índice Cálculo · FCEN</a>
+        <a href="https://fcen.unal.edu.co/index.php?id=415" target="_blank" rel="noopener">Índice Fundamentos · FCEN</a>
+        <a href="https://github.com/HMBC03/Calculo-Fundamentos-Unal" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> Matemáticas UNAL · Héctor Manuel Beltrán Cifuentes · Guía no oficial</p>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

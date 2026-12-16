@@ -1082,6 +1082,7 @@ p {
 }
 
 .course-card {
+
   position: relative;
   display: flex;
   flex-direction: column;
@@ -1093,9 +1094,11 @@ p {
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  
 }
 
 .course-card:hover {
+  
   border-color: var(--border-strong);
   box-shadow: var(--shadow-lg);
   transform: translateY(-4px);
@@ -1119,6 +1122,7 @@ p {
   border-radius: 50%;
   background: radial-gradient(circle, rgba(var(--card-rgb), .16), transparent 68%);
   pointer-events: none;
+  
 }
 
 .course-card--calculo {
@@ -1643,10 +1647,15 @@ p {
   min-height: 300px;
 }
 
-.course-hero-art svg {
-  width: min(100%, 440px);
+.course-hero-art svg,
+.course-hero-art img {
+  width: min(100%, 380px);
   height: auto;
   filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .35));
+}
+
+.course-fundamentos .course-hero-art img {
+  width: min(100%, 300px);
 }
 
 .course-stats {
@@ -2089,6 +2098,13 @@ p {
   border-radius: inherit;
   background: linear-gradient(90deg, var(--accent), var(--accent-2));
   transition: width .4s ease;
+}
+
+.progress-note {
+  margin: .75rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.5;
 }
 
 /* ---------- Topic toolbar ---------- */
@@ -2730,6 +2746,31 @@ p {
   font-weight: 600;
 }
 
+/* Subheading that separates the historical exams from the regular material */
+.materials-subhead {
+  grid-column: 1 / -1;
+  margin-top: 1rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.materials-subhead h3 {
+  margin: 0 0 .3rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.15;
+}
+
+.materials-subhead p {
+  max-width: 72ch;
+  margin: 0;
+  color: var(--text-2);
+  font-size: .9rem;
+  line-height: 1.6;
+}
+
 /* ---------- Bibliography ---------- */
 .bib-list {
   display: grid;
@@ -2842,6 +2883,18 @@ p {
   color: var(--text-2);
 }
 
+.not-found-art {
+  width: min(260px, 70vw);
+  margin: 0 auto 1.5rem;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem;
+}
+
 /* ---------- Reveal animation ---------- */
 .reveal {
   opacity: 0;
@@ -2888,8 +2941,9 @@ p {
     justify-content: flex-start;
   }
 
-  .course-hero-art svg {
-    width: min(100%, 360px);
+  .course-hero-art svg,
+  .course-hero-art img {
+    width: min(100%, 320px);
   }
 
   .official-card-head {

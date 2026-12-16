@@ -216,7 +216,9 @@
 
       var header = $('#site-header');
       var tabs = $('#course-tabs');
-      var offset = (header ? header.offsetHeight : 70) + (tabs ? tabs.offsetHeight : 50) + 32;
+      // El ancla deja la sección debajo del header y de las pestañas; sumamos
+      // un margen para que la pestaña cambie cuando el título ya es visible.
+      var offset = (header ? header.offsetHeight : 70) + (tabs ? tabs.offsetHeight : 50) + 150;
       var probe = window.scrollY + offset;
       var current = sections[0];
 
@@ -322,6 +324,9 @@
       }).join('');
 
       var actions = '<a class="btn btn-primary btn-sm" href="' + escapeHtml(official.url) + '" target="_blank" rel="noopener">Ver página oficial ' + ICONS.external + '</a>';
+      if (course.site && course.site.url) {
+        actions += '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(course.site.url) + '" target="_blank" rel="noopener">Sitio del curso ' + ICONS.external + '</a>';
+      }
       if (official.videos) {
         actions += '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(official.videos.url) + '" target="_blank" rel="noopener">' + ICONS.play + ' ' + escapeHtml(official.videos.label) + '</a>';
       }
@@ -710,7 +715,19 @@
     }
 
     if (materialsEl) {
-      materialsEl.innerHTML = course.materials.map(materialCardHtml).join('');
+      var regularMaterials = course.materials.filter(function (material) {
+        return material.group !== 'parciales';
+      });
+      var parcialMaterials = course.materials.filter(function (material) {
+        return material.group === 'parciales';
+      });
+
+      var materialsHtml = regularMaterials.map(materialCardHtml).join('');
+      if (parcialMaterials.length) {
+        materialsHtml += '<div class="materials-subhead"><h3>Parciales de años anteriores</h3><p>Exámenes reales del curso para practicar con tiempo y reconocer los temas que más se repiten. Cada archivo incluye el enunciado completo; las soluciones no están publicadas.</p></div>';
+        materialsHtml += parcialMaterials.map(materialCardHtml).join('');
+      }
+      materialsEl.innerHTML = materialsHtml;
     }
 
     /* Bibliografía */
