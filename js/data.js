@@ -1842,6 +1842,18 @@ window.COURSE_DATA = {
           "buttonLabel": "Descargar libro"
         },
         {
+          "file": "assets/materiales/fundamentos/fundamentos-notas-de-clase-medina.pdf",
+          "size": "1,8 MB",
+          "sizeBytes": 1901541,
+          "id": "notas-medina",
+          "title": "Notas de clase · Fundamentos de matemáticas",
+          "subtitle": "Gonzalo Medina Arellano · UNAL · 171 páginas",
+          "tag": "Notas de clase",
+          "description": "Notas completas del curso: lógica proposicional, sistemas formales, conjuntos, relaciones, funciones, equipotencia y unión disjunta.",
+          "license": "Material del curso",
+          "buttonLabel": "Descargar notas"
+        },
+        {
           "id": "sitio",
           "title": "Sitio del curso · Google Sites",
           "subtitle": "CURSO: Fundamentos de Matemáticas · UNAL Sede Manizales",
@@ -2002,14 +2014,16 @@ window.COURSE_DATA = {
           "title": "Fundamentos de matemáticas. Notas de clase",
           "detail": "Departamento de Matemáticas y Estadística · UNAL",
           "tag": "Notas de clase",
-          "note": "Notas de clase complementarias, con énfasis en lógica y la crisis de los fundamentos."
+          "note": "Notas de clase complementarias, con énfasis en lógica y la crisis de los fundamentos.",
+          "file": "assets/materiales/fundamentos/fundamentos-notas-de-clase-medina.pdf",
+          "linkLabel": "Descargar notas"
         }
       ],
       "stats": {
         "units": 4,
         "topics": 31,
-        "pdfs": 7,
-        "materials": 11,
+        "pdfs": 8,
+        "materials": 12,
         "weeks": 22
       }
     }

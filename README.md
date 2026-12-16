@@ -10,7 +10,7 @@ No usa frameworks, dependencias externas ni paso de compilación: es HTML, CSS y
 | --- | --- |
 | `index.html` | Presentación, tarjetas de los cursos, ruta de estudio y enlaces oficiales. |
 | `calculo.html` | Índice de Cálculo Diferencial: 5 unidades, 35 temas, ruta de 22 semanas, 9 materiales y bibliografía. |
-| `fundamentos.html` | Índice de Fundamentos: 4 unidades, 31 temas, ruta de 22 semanas, libro base, 6 parciales y bibliografía. |
+| `fundamentos.html` | Índice de Fundamentos: 4 unidades, 31 temas, ruta de 22 semanas, 12 materiales (8 PDF, incluidos libro base, notas de clase y 6 parciales) y bibliografía. |
 | `404.html` | Página de error con navegación de regreso a los cursos. |
 
 ## Estructura
@@ -33,7 +33,7 @@ Calculo-Fundamentos-Unal/
     ├── icons/
     └── materiales/
         ├── calculo/            # programa y talleres
-        └── fundamentos/        # libro base y parciales/
+        └── fundamentos/        # libro base, notas de clase y parciales/
 ```
 
 ## Ver el sitio localmente
@@ -71,7 +71,7 @@ Para actualizar contenidos, edita `js/data.js` respetando la estructura existent
 ## Materiales y derechos de autor
 
 - Se publican documentos oficiales del curso, talleres y parciales de años anteriores como material de apoyo académico.
-- Los libros protegidos por derechos de autor (Stewart, Apostol, Bloch, Pinter, Muñoz, Epp, notas de Medina, entre otros) **no se alojan** en el sitio: solo se referencian en la bibliografía con enlaces a editoriales o sitios legales.
+- Las notas de clase de Gonzalo Medina se publican como material de apoyo del curso. Los libros protegidos por derechos de autor (Stewart, Apostol, Bloch, Pinter, Muñoz, Epp, entre otros) **no se alojan** en el sitio: solo se referencian en la bibliografía con enlaces a editoriales o sitios legales.
 - El libro *Matemáticas discretas con aplicaciones* de S. Epp, presente en la carpeta local `Material de apoyo`, no se distribuye aquí por derechos de autor.
 - Si eres titular de derechos sobre algún documento publicado y consideras que no debe estar disponible, abre un issue en el repositorio para retirarlo.
 
