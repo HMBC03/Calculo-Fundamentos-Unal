@@ -196,65 +196,105 @@
     });
   }
 
-  /* ---------- Pestañas de curso (scrollspy) ---------- */
+  /* ---------- Pestañas de curso (vistas) ---------- */
   function initCourseTabs() {
     var tabLinks = $$('.tab-link');
     if (!tabLinks.length) return;
 
-    var sections = tabLinks.map(function (link) {
+    var pages = tabLinks.map(function (link) {
       return document.querySelector(link.getAttribute('href'));
     }).filter(Boolean);
 
-    if (!sections.length) return;
+    if (!pages.length) return;
 
-    var ticking = false;
-    var lockUntil = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function update() {
-      ticking = false;
-      if (Date.now() < lockUntil) return;
+    function showPage(page, options) {
+      if (!page) return;
+      options = options || {};
 
-      var header = $('#site-header');
-      var tabs = $('#course-tabs');
-      // El ancla deja la sección debajo del header y de las pestañas; sumamos
-      // un margen para que la pestaña cambie cuando el título ya es visible.
-      var offset = (header ? header.offsetHeight : 70) + (tabs ? tabs.offsetHeight : 50) + 150;
-      var probe = window.scrollY + offset;
-      var current = sections[0];
-
-      sections.forEach(function (section) {
-        if (section.offsetTop <= probe) current = section;
+      pages.forEach(function (other) {
+        var isCurrent = other === page;
+        other.hidden = !isCurrent;
+        other.classList.toggle('is-current', isCurrent);
       });
-
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-        current = sections[sections.length - 1];
-      }
 
       tabLinks.forEach(function (link) {
-        link.classList.toggle('is-active', link.getAttribute('href') === '#' + current.id);
+        var isCurrent = link.getAttribute('href') === '#' + page.id;
+        link.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
       });
+
+      // Las secciones ocultas no pasan por el IntersectionObserver:
+      // al mostrarlas, revelamos su contenido directamente.
+      page.querySelectorAll('.reveal').forEach(function (el) {
+        el.setAttribute('data-reveal-ready', '1');
+        el.classList.add('is-visible');
+      });
+
+      if (options.push) {
+        var hash = '#' + page.id;
+        if (window.location.hash !== hash) {
+          try {
+            window.history.pushState({ page: page.id }, '', hash);
+          } catch (error) {
+            window.location.hash = hash;
+          }
+        }
+      }
+
+      if (options.scroll) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            var header = $('#site-header');
+            var tabs = $('#course-tabs');
+            var offset = (header ? header.offsetHeight : 0) + (tabs ? tabs.offsetHeight : 0);
+            var pageTop = 0;
+            var node = page;
+            while (node) {
+              pageTop += node.offsetTop;
+              node = node.offsetParent;
+            }
+            window.scrollTo({
+              top: Math.max(0, pageTop - offset),
+              behavior: reduceMotion ? 'auto' : 'smooth'
+            });
+          });
+        });
+      }
     }
 
-    function requestUpdate() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(update);
-      }
+    function pageFromHash() {
+      var hash = window.location.hash;
+      if (!hash) return null;
+      return pages.filter(function (page) {
+        return '#' + page.id === hash;
+      })[0] || null;
     }
 
     tabLinks.forEach(function (link) {
-      link.addEventListener('click', function () {
-        tabLinks.forEach(function (other) {
-          other.classList.toggle('is-active', other === link);
-        });
-        lockUntil = Date.now() + 750;
-        window.setTimeout(requestUpdate, 800);
+      link.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (typeof event.button === 'number' && event.button !== 0) return;
+
+        var page = document.querySelector(link.getAttribute('href'));
+        if (!page) return;
+
+        event.preventDefault();
+        showPage(page, { push: true, scroll: true });
       });
     });
 
-    window.addEventListener('scroll', requestUpdate, { passive: true });
-    window.addEventListener('resize', requestUpdate);
-    update();
+    window.addEventListener('popstate', function () {
+      showPage(pageFromHash() || pages[0], { scroll: true });
+    });
+
+    var initial = pageFromHash();
+    showPage(initial || pages[0], initial ? { scroll: true } : {});
   }
 
   /* ---------- Página de curso ---------- */

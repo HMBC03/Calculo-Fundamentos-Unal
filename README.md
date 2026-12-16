@@ -55,7 +55,7 @@ Luego abre <http://localhost:8000/>.
 - **Buscador y filtros** de temas por texto o estado.
 - **Materiales** descargables y bibliografía con enlaces legales cuando existen.
 - **Tema claro/oscuro** persistente (`unal-theme`) y diseño responsive.
-- **Pestañas de curso** con scrollspy y desplazamiento compensado por el header fijo.
+- **Pestañas de curso por vistas**: solo se muestra una sección a la vez (plan, ruta, materiales o bibliografía), con enlaces directos por hash, historial del navegador y transición entre páginas.
 
 ## Datos
 

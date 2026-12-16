@@ -1709,6 +1709,25 @@ p {
   scroll-margin-top: calc(var(--header-h) + 58px);
 }
 
+.course-section[hidden] {
+  display: none;
+}
+
+.course-section.is-current {
+  animation: course-page-in .38s cubic-bezier(.22, .8, .36, 1) both;
+}
+
+@keyframes course-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .plan-actions {
   display: flex;
   flex-wrap: wrap;
@@ -1760,6 +1779,10 @@ p {
   flex-direction: column;
   align-items: flex-end;
   gap: .5rem;
+}
+
+.official-actions .btn {
+  width: 100%;
 }
 
 .official-updated {
@@ -3286,6 +3309,10 @@ p {
 
   .topic-details {
     display: none;
+  }
+
+  #plan[hidden] {
+    display: block !important;
   }
 
   #ruta,
