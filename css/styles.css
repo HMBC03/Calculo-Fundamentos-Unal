@@ -1969,33 +1969,13 @@ p {
   background: var(--accent);
 }
 
-.program-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .4rem .6rem;
-  margin-top: 1.25rem;
+.program-note {
+  margin: 1.25rem 0 0;
   padding-top: 1rem;
   border-top: 1px solid var(--border);
   color: var(--muted);
-  font-size: .8rem;
-}
-
-.program-meta span {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .07em;
-  font-size: .68rem;
-}
-
-.program-meta a {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.program-meta a:hover {
-  text-decoration: underline;
+  font-size: .82rem;
+  line-height: 1.5;
 }
 
 /* ---------- Progress panel ---------- */
@@ -2283,19 +2263,6 @@ p {
   line-height: 1.55;
 }
 
-.unit-source {
-  margin: 0;
-  padding: .8rem 1.5rem 0;
-  color: var(--muted);
-  font-size: .78rem;
-  line-height: 1.5;
-}
-
-.unit-source strong {
-  color: var(--text-2);
-  font-weight: 700;
-}
-
 .topic-list {
   padding: .35rem 1.5rem 1rem;
 }
@@ -2517,7 +2484,7 @@ p {
 
 .route-item {
   display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   gap: 1rem;
   align-items: start;
 }
@@ -2526,14 +2493,48 @@ p {
   display: flex;
   flex-direction: column;
   gap: .2rem;
-  padding-top: .35rem;
+  padding-top: .15rem;
 }
 
 .route-week-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  border: 1px solid rgba(var(--accent-rgb), .5);
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--accent-soft), var(--surface) 78%);
   color: var(--accent);
   font-family: var(--font-mono);
-  font-size: .96rem;
+  font-size: 1rem;
   font-weight: 800;
+  line-height: 1;
+  box-shadow:
+    0 0 0 4px rgba(var(--accent-rgb), .08),
+    0 7px 14px -8px rgba(var(--accent-rgb), .55),
+    inset 0 1px 0 rgba(255, 255, 255, .45);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.route-week-badge::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dashed rgba(var(--accent-rgb), .3);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.route-item:hover .route-week-badge {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 5px rgba(var(--accent-rgb), .11),
+    0 9px 18px -9px rgba(var(--accent-rgb), .65),
+    inset 0 1px 0 rgba(255, 255, 255, .5);
+  transform: translateY(-1px);
 }
 
 .route-card {
@@ -3136,8 +3137,7 @@ p {
     text-align: left;
   }
 
-  .unit-note,
-  .unit-source {
+  .unit-note {
     padding-inline: 1.15rem;
   }
 
@@ -3157,7 +3157,7 @@ p {
 
   .route-week {
     flex-direction: row;
-    align-items: baseline;
+    align-items: center;
     gap: .6rem;
     padding-top: 0;
   }

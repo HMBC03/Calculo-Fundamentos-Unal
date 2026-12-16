@@ -368,7 +368,6 @@ window.COURSE_DATA = {
         "pdf": "assets/materiales/calculo/programa-calculo-diferencial-2026-2s.pdf"
       },
       "official": {
-        "program": "Pregrado en Matemáticas",
         "description": "El objetivo de este curso es estudiar los conceptos de límite y derivada para funciones de una variable real y utilizar estas ideas en la solución de problemas de optimización, trazado de curvas y razones de cambio.",
         "units": [
           {
@@ -1252,7 +1251,6 @@ window.COURSE_DATA = {
         "pdf": ""
       },
       "official": {
-        "program": "Pregrado en Matemáticas",
         "description": "Esta asignatura tiene dos objetivos centrales: primero, que los estudiantes se familiaricen y manipulen apropiadamente los conjuntos, las relaciones (equivalencia y orden) y las funciones, comprendiendo sus propiedades. Segundo, sirve como una introducción formal al arte de la demostración en matemáticas, capacitando al estudiante para enunciar y probar propiedades de los objetos estudiados.",
         "units": [
           {

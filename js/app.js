@@ -377,7 +377,7 @@
           '<div class="official-card-head">' +
             '<div class="official-copy">' +
               '<p class="eyebrow">Índice oficial · Facultad de Ciencias</p>' +
-              '<h3>' + escapeHtml(official.name) + ' <span class="badge badge-outline">' + escapeHtml(official.program) + '</span></h3>' +
+              '<h3>' + escapeHtml(official.name) + '</h3>' +
               '<p class="official-desc">' + escapeHtml(official.description) + '</p>' +
             '</div>' +
             '<div class="official-actions">' + actions + '</div>' +
@@ -397,13 +397,6 @@
         return '<li>' + escapeHtml(item) + '</li>';
       }).join('');
 
-      var meta = '';
-      if (program.coordinator) {
-        meta = '<div class="program-meta"><span>Coordinación</span><a href="mailto:' + escapeHtml(program.email) + '">' + escapeHtml(program.coordinator) + '</a></div>';
-      } else if (course.id === 'fundamentos') {
-        meta = '<div class="program-meta"><span>Ruta 2027-1</span> 22 semanas · S1–S4 arranque · S5–S22 semestre · exámenes en S10, S17 y S22</div>';
-      }
-
       programEl.innerHTML =
         '<section class="program-card reveal" aria-label="Datos del plan de estudios">' +
           '<div class="program-grid">' +
@@ -411,7 +404,7 @@
             '<div class="program-item"><span class="program-icon">' + ICONS.compass + '</span><h3>Metodología</h3><p>' + escapeHtml(program.methodology) + '</p></div>' +
             '<div class="program-item"><span class="program-icon">' + ICONS.clipboard + '</span><h3>Evaluación</h3><ul class="eval-list">' + evaluationHtml + '</ul></div>' +
           '</div>' +
-          meta +
+          '<p class="program-note">Según los textos oficiales, esta es la dinámica del curso.</p>' +
         '</section>';
     }
 
@@ -425,13 +418,12 @@
 
       var details = [];
       if (topic.source) details.push('<div><dt>Fuente / texto base</dt><dd>' + escapeHtml(topic.source) + '</dd></div>');
-      if (topic.week) details.push('<div><dt>Semana OKR 2027-1</dt><dd>' + escapeHtml(topic.week) + '</dd></div>');
+      if (topic.week) details.push('<div><dt>Semana sugerida</dt><dd>' + escapeHtml(topic.week) + '</dd></div>');
       if (topic.indexRef) details.push('<div><dt>Referencia en el índice</dt><dd>' + escapeHtml(topic.indexRef) + '</dd></div>');
       if (topic.cross) details.push('<div><dt>Cruce con el plan</dt><dd>' + escapeHtml(topic.cross) + '</dd></div>');
-      if (topic.note) details.push('<div><dt>Nota / ajuste</dt><dd>' + escapeHtml(topic.note) + '</dd></div>');
 
       var searchText = normalize([
-        topic.num, topic.title, topic.when, topic.week, topic.source, topic.indexRef, topic.cross, topic.note
+        topic.num, topic.title, topic.when, topic.week, topic.source, topic.indexRef, topic.cross
       ].join(' '));
 
       var options = STATUSES.map(function (option) {
@@ -449,7 +441,7 @@
             '<select class="status-select" data-topic-select="' + escapeHtml(topic.num) + '" aria-label="Estado del tema ' + escapeHtml(topic.num) + '">' + options + '</select>' +
           '</div>' +
         '</div>' +
-        (details.length ? '<details class="topic-details"><summary>Ver referencia y nota</summary><dl class="topic-dl">' + details.join('') + '</dl></details>' : '') +
+        (details.length ? '<details class="topic-details"><summary>Ver fuente y referencia</summary><dl class="topic-dl">' + details.join('') + '</dl></details>' : '') +
       '</article>';
     }
 
@@ -457,11 +449,9 @@
       var done = unit.topics.filter(function (topic) { return state[topic.num] === 'Dominado'; }).length;
       var pct = unit.topics.length ? Math.round(done / unit.topics.length * 100) : 0;
       var badges = '<span class="badge badge-count">' + unit.topics.length + ' temas</span>';
-      if (unit.week) badges = '<span class="badge badge-week">Semana OKR: ' + escapeHtml(unit.week) + '</span>' + badges;
       if (unit.cross) badges += '<span class="badge ' + badgeClass(unit.cross) + '">' + escapeHtml(unit.cross) + '</span>';
 
       var note = unit.note ? '<p class="unit-note">' + escapeHtml(unit.note) + '</p>' : '';
-      var source = unit.source ? '<p class="unit-source"><strong>Fuente:</strong> ' + escapeHtml(unit.source) + '</p>' : '';
 
       return '<section class="unit" data-unit="' + escapeHtml(unit.num) + '" aria-labelledby="unit-' + escapeHtml(unit.num) + '-title">' +
         '<header class="unit-head">' +
@@ -479,7 +469,6 @@
           '</div>' +
         '</header>' +
         note +
-        source +
         '<div class="topic-list">' + unit.topics.map(function (topic) { return topicHtml(topic, unit); }).join('') + '</div>' +
       '</section>';
     }
@@ -664,10 +653,11 @@
         ? '<p class="route-parallel"><strong>En paralelo · ' + otherName + ':</strong> ' + escapeHtml(otherTopics) + ' <span class="route-parallel-ref">· ' + escapeHtml(otherRef) + '</span></p>'
         : '';
       var note = row.note ? '<p class="route-note">' + escapeHtml(row.note) + '</p>' : '';
+      var weekNumber = String(row.week || '').replace(/^S/i, '');
 
       return '<li class="route-item" data-stage="' + escapeHtml(row.stageKey) + '" data-exam="' + (row.exam ? 'true' : 'false') + '">' +
         '<div class="route-week">' +
-          '<span class="route-week-badge">' + escapeHtml(row.week) + '</span>' +
+          '<div class="route-week-badge" aria-label="Semana ' + escapeHtml(weekNumber) + '">' + escapeHtml(weekNumber) + '</div>' +
         '</div>' +
         '<div class="route-card">' +
           '<div class="route-card-head">' + head + '</div>' +
