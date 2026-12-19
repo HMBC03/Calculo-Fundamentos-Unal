@@ -70,31 +70,14 @@ Para actualizar contenidos, edita `js/data.js` respetando la estructura existent
 
 ## Materiales y derechos de autor
 
-- Se publican documentos oficiales del curso, talleres y parciales de años anteriores como material de apoyo académico.
-- Las notas de clase de Gonzalo Medina se publican como material de apoyo del curso. Los libros protegidos por derechos de autor (Stewart, Apostol, Bloch, Pinter, Muñoz, Epp, entre otros) **no se alojan** en el sitio: solo se referencian en la bibliografía con enlaces a editoriales o sitios legales.
+- Se publican documentos oficiales del curso, talleres y parciales de años anteriores como material de apoyo académico de uso libre, y con autorización de algunos docentes.
+- Las notas de clase de Gonzalo Medina se publican como material de apoyo del curso.
 - El libro *Matemáticas discretas con aplicaciones* de S. Epp, presente en la carpeta local `Material de apoyo`, no se distribuye aquí por derechos de autor.
 - Si eres titular de derechos sobre algún documento publicado y consideras que no debe estar disponible, abre un issue en el repositorio para retirarlo.
 
 ## Publicación en GitHub Pages
 
 El repositorio de destino es <https://github.com/HMBC03/Calculo-Fundamentos-Unal>.
-
-1. En GitHub, entra a **Settings → Pages**.
-2. En **Build and deployment**, elige **Deploy from a branch**.
-3. Selecciona la rama `main` y la carpeta `/ (root)`.
-4. Guarda. El sitio queda en <https://hmbc03.github.io/Calculo-Fundamentos-Unal/>.
-
-El archivo `.nojekyll` evita que GitHub Pages procese el sitio con Jekyll y garantiza que las carpetas de assets se sirvan sin alteraciones.
-
-Para publicar cambios:
-
-```powershell
-git add .
-git commit -m "Actualiza contenidos del sitio"
-git push origin main
-```
-
-GitHub Pages vuelve a desplegar automáticamente en uno o dos minutos.
 
 ## Créditos
 
