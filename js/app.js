@@ -1,7 +1,7 @@
 /* ==========================================================================
    Matemáticas UNAL · interacciones de la web
    - Tema claro/oscuro, navegación móvil y animaciones de aparición.
-   - Renderiza el plan, la ruta, los materiales y la bibliografía de cada curso.
+   - Renderiza el plan, los materiales y la bibliografía de cada curso.
    - Guarda el avance de los temas en localStorage (solo en este navegador).
    ========================================================================== */
 (function () {
@@ -10,6 +10,7 @@
   var DATA = window.COURSE_DATA || null;
   var STATUSES = ['Pendiente', 'En proceso', 'Dominado'];
   var PROGRESS_PREFIX = 'unal-progress-v1:';
+  var PLAN_OPEN_PREFIX = 'unal-plan-open-v1:';
   var THEME_KEY = 'unal-theme';
 
   /* ---------- Utilidades ---------- */
@@ -317,11 +318,10 @@
     return 'badge-muted';
   }
 
-  function initCourse(course, data) {
+  function initCourse(course) {
     var unitsEl = $('#plan-units');
     var officialEl = $('#official-block');
     var programEl = $('#program-block');
-    var routeEl = $('#route-list');
     var materialsEl = $('#materials-grid');
     var bibliographyEl = $('#bibliography-list');
 
@@ -347,6 +347,23 @@
         if (state[key] !== 'Pendiente') payload[key] = state[key];
       });
       writeStorage(storageKey, payload);
+    }
+
+    /* Estado de las unidades desplegables (por defecto comprimidas) */
+    var planOpenKey = PLAN_OPEN_PREFIX + course.id;
+    var openUnits = readStorage(planOpenKey, []);
+    if (!Array.isArray(openUnits)) openUnits = [];
+
+    function isUnitOpen(num) {
+      return openUnits.indexOf(String(num)) !== -1;
+    }
+
+    function saveOpenUnits() {
+      if (!unitsEl) return;
+      openUnits = $$('.unit[open]', unitsEl).map(function (el) {
+        return el.getAttribute('data-unit');
+      });
+      writeStorage(planOpenKey, openUnits);
     }
 
     /* Tarjeta del índice oficial FCEN */
@@ -418,9 +435,9 @@
 
       var details = [];
       if (topic.source) details.push('<div><dt>Fuente / texto base</dt><dd>' + escapeHtml(topic.source) + '</dd></div>');
-      if (topic.week) details.push('<div><dt>Semana sugerida</dt><dd>' + escapeHtml(topic.week) + '</dd></div>');
-      if (topic.indexRef) details.push('<div><dt>Referencia en el índice</dt><dd>' + escapeHtml(topic.indexRef) + '</dd></div>');
-      if (topic.cross) details.push('<div><dt>Cruce con el plan</dt><dd>' + escapeHtml(topic.cross) + '</dd></div>');
+      if (topic.indexRef && !/^sin equivalente/i.test(topic.indexRef)) {
+        details.push('<div><dt>Referencia en el índice</dt><dd>' + escapeHtml(topic.indexRef) + '</dd></div>');
+      }
 
       var searchText = normalize([
         topic.num, topic.title, topic.when, topic.week, topic.source, topic.indexRef, topic.cross
@@ -452,9 +469,10 @@
       if (unit.cross) badges += '<span class="badge ' + badgeClass(unit.cross) + '">' + escapeHtml(unit.cross) + '</span>';
 
       var note = unit.note ? '<p class="unit-note">' + escapeHtml(unit.note) + '</p>' : '';
+      var openAttr = isUnitOpen(unit.num) ? ' open' : '';
 
-      return '<section class="unit" data-unit="' + escapeHtml(unit.num) + '" aria-labelledby="unit-' + escapeHtml(unit.num) + '-title">' +
-        '<header class="unit-head">' +
+      return '<details class="unit" data-unit="' + escapeHtml(unit.num) + '" aria-labelledby="unit-' + escapeHtml(unit.num) + '-title"' + openAttr + '>' +
+        '<summary class="unit-head">' +
           '<div class="unit-head-main">' +
             '<span class="unit-num">' + escapeHtml(unit.num) + '</span>' +
             '<div>' +
@@ -467,10 +485,10 @@
             '<span class="unit-progress-text">' + done + '/' + unit.topics.length + ' dominados</span>' +
             '<span class="unit-progress-bar"><span style="width:' + pct + '%"></span></span>' +
           '</div>' +
-        '</header>' +
+        '</summary>' +
         note +
         '<div class="topic-list">' + unit.topics.map(function (topic) { return topicHtml(topic, unit); }).join('') + '</div>' +
-      '</section>';
+      '</details>';
     }
 
     function renderPlan() {
@@ -526,13 +544,12 @@
       if (summary) summary.textContent = done + ' de ' + totalTopics + ' temas dominados (' + pct + '%)';
     }
 
-    /* Filtros del plan */
-    var activeStatus = 'all';
+    /* Búsqueda del plan */
     var searchTerm = '';
     var searchInput = $('#topic-search');
     var searchTimer = null;
 
-    function applyFilters() {
+    function applySearch() {
       if (!unitsEl) return;
       var terms = searchTerm ? normalize(searchTerm).split(/\s+/).filter(Boolean) : [];
       var visible = 0;
@@ -545,19 +562,20 @@
         unit.topics.forEach(function (topic) {
           var topicEl = unitEl.querySelector('.topic[data-topic="' + topic.num + '"]');
           if (!topicEl) return;
-          var statusOk = activeStatus === 'all' || state[topic.num] === activeStatus;
           var haystack = topicEl.getAttribute('data-search') || '';
-          var searchOk = !terms.length || terms.every(function (term) { return haystack.indexOf(term) !== -1; });
-          var show = statusOk && searchOk;
+          var show = !terms.length || terms.every(function (term) { return haystack.indexOf(term) !== -1; });
           topicEl.hidden = !show;
           if (show) { unitVisible += 1; visible += 1; }
         });
 
         unitEl.hidden = unitVisible === 0;
+        if (terms.length) {
+          if (!unitEl.hidden) unitEl.open = true;
+        } else {
+          unitEl.open = isUnitOpen(unit.num);
+        }
       });
 
-      var countEl = $('#filter-count');
-      if (countEl) countEl.textContent = 'Mostrando ' + visible + ' de ' + totalTopics + ' temas';
       var emptyEl = $('#plan-empty');
       if (emptyEl) emptyEl.hidden = visible !== 0;
     }
@@ -567,7 +585,7 @@
         window.clearTimeout(searchTimer);
         searchTimer = window.setTimeout(function () {
           searchTerm = searchInput.value.trim();
-          applyFilters();
+          applySearch();
         }, 110);
       });
 
@@ -575,7 +593,7 @@
         if (event.key === 'Escape') {
           searchInput.value = '';
           searchTerm = '';
-          applyFilters();
+          applySearch();
         }
       });
 
@@ -588,19 +606,6 @@
         searchInput.focus();
       });
     }
-
-    $$('[data-status-filter]').forEach(function (button) {
-      button.setAttribute('aria-pressed', button.classList.contains('is-active') ? 'true' : 'false');
-      button.addEventListener('click', function () {
-        activeStatus = button.getAttribute('data-status-filter') || 'all';
-        $$('[data-status-filter]').forEach(function (other) {
-          var active = other === button;
-          other.classList.toggle('is-active', active);
-          other.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
-        applyFilters();
-      });
-    });
 
     if (unitsEl) {
       unitsEl.addEventListener('change', function (event) {
@@ -615,7 +620,14 @@
         if (topicEl) topicEl.setAttribute('data-status', state[num]);
 
         updateProgress();
-        applyFilters();
+        applySearch();
+      });
+
+      unitsEl.addEventListener('click', function (event) {
+        var target = event.target;
+        var summary = target && target.closest ? target.closest('summary.unit-head') : null;
+        if (!summary) return;
+        window.setTimeout(saveOpenUnits, 0);
       });
     }
 
@@ -627,103 +639,41 @@
         Object.keys(state).forEach(function (key) { state[key] = 'Pendiente'; });
         saveState();
         renderPlan();
-        applyFilters();
-      });
-    }
-
-    /* Ruta semanal */
-    var courseRoute = data.route.filter(function (row) {
-      return course.id === 'calculo' ? Boolean(row.calcTopics) : Boolean(row.fundTopics);
-    });
-    var routeFilter = 'all';
-
-    function routeItemHtml(row) {
-      var isCalculo = course.id === 'calculo';
-      var mainTopics = isCalculo ? row.calcTopics : row.fundTopics;
-      var mainRef = isCalculo ? row.calcRef : row.fundRef;
-      var otherTopics = isCalculo ? row.fundTopics : row.calcTopics;
-      var otherRef = isCalculo ? row.fundRef : row.calcRef;
-      var otherName = isCalculo ? 'Fundamentos' : 'Cálculo';
-
-      var head = '<span class="route-stage">' + escapeHtml(row.stage) + '</span>';
-      if (row.milestone) head += '<span class="badge badge-milestone">' + escapeHtml(row.milestone) + '</span>';
-      if (row.exam) head += '<span class="badge badge-exam">Examen</span>';
-
-      var parallel = otherTopics
-        ? '<p class="route-parallel"><strong>En paralelo · ' + otherName + ':</strong> ' + escapeHtml(otherTopics) + ' <span class="route-parallel-ref">· ' + escapeHtml(otherRef) + '</span></p>'
-        : '';
-      var note = row.note ? '<p class="route-note">' + escapeHtml(row.note) + '</p>' : '';
-      var weekNumber = String(row.week || '').replace(/^S/i, '');
-
-      return '<li class="route-item" data-stage="' + escapeHtml(row.stageKey) + '" data-exam="' + (row.exam ? 'true' : 'false') + '">' +
-        '<div class="route-week">' +
-          '<div class="route-week-badge" aria-label="Semana ' + escapeHtml(weekNumber) + '">' + escapeHtml(weekNumber) + '</div>' +
-        '</div>' +
-        '<div class="route-card">' +
-          '<div class="route-card-head">' + head + '</div>' +
-          '<h3>' + escapeHtml(mainTopics) + '</h3>' +
-          '<p class="route-ref">' + escapeHtml(mainRef) + '</p>' +
-          parallel +
-          note +
-        '</div>' +
-      '</li>';
-    }
-
-    function applyRouteFilter() {
-      if (!routeEl) return;
-      var visible = 0;
-      $$('.route-item', routeEl).forEach(function (item) {
-        var stage = item.getAttribute('data-stage');
-        var isExam = item.getAttribute('data-exam') === 'true';
-        var show = true;
-        if (routeFilter === 'arranque') show = stage === 'arranque';
-        else if (routeFilter === 'semestre') show = stage === 'semestre';
-        else if (routeFilter === 'examen') show = isExam;
-        item.hidden = !show;
-        if (show) visible += 1;
-      });
-      var countEl = $('#route-count');
-      if (countEl) countEl.textContent = 'Mostrando ' + visible + ' de ' + courseRoute.length + ' semanas';
-    }
-
-    if (routeEl) {
-      routeEl.innerHTML = courseRoute.map(routeItemHtml).join('');
-      applyRouteFilter();
-
-      $$('[data-route-filter]').forEach(function (button) {
-        button.setAttribute('aria-pressed', button.classList.contains('is-active') ? 'true' : 'false');
-        button.addEventListener('click', function () {
-          routeFilter = button.getAttribute('data-route-filter') || 'all';
-          $$('[data-route-filter]').forEach(function (other) {
-            var active = other === button;
-            other.classList.toggle('is-active', active);
-            other.setAttribute('aria-pressed', active ? 'true' : 'false');
-          });
-          applyRouteFilter();
-        });
+        applySearch();
       });
     }
 
     /* Materiales */
-    function materialCardHtml(material) {
+    function materialCardHtml(material, noReveal) {
       var isFile = Boolean(material.file);
       var isExternal = Boolean(material.url);
       var isAnchor = Boolean(material.href);
+      var hasLink = isFile || isExternal || isAnchor;
       var href = material.file || material.url || material.href || '#';
       var attrs = '';
       if (isFile) attrs = ' download';
       else if (isExternal) attrs = ' target="_blank" rel="noopener"';
 
-      var icon = isFile ? ICONS.file : isExternal ? ICONS.external : ICONS.arrow;
+      var icon = material.icon === 'book' ? ICONS.book : isFile ? ICONS.file : isExternal ? ICONS.external : isAnchor ? ICONS.arrow : ICONS.book;
       var label = material.buttonLabel || (isFile ? 'Descargar PDF' : 'Abrir');
       var meta = [];
       if (material.size) meta.push(material.size);
       if (material.week) meta.push('Semana ' + material.week);
       if (material.license) meta.push(material.license);
 
-      var classes = 'material-card' + (material.featured ? ' is-featured' : '');
+      var button = hasLink
+        ? '<a class="btn btn-sm ' + (material.featured ? 'btn-primary' : 'btn-ghost') + '" href="' + escapeHtml(href) + '"' + attrs + '>' + escapeHtml(label) + ' ' + icon + '</a>'
+        : '';
+      var footer = (meta.length || button)
+        ? '<div class="material-footer">' +
+            (meta.length ? '<span class="material-meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
+            button +
+          '</div>'
+        : '';
 
-      return '<article class="' + classes + ' reveal">' +
+      var classes = 'material-card' + (material.featured ? ' is-featured' : '') + (noReveal ? '' : ' reveal');
+
+      return '<article class="' + classes + '">' +
         '<div class="material-top">' +
           '<span class="material-tag">' + escapeHtml(material.tag) + '</span>' +
           '<span class="material-icon">' + icon + '</span>' +
@@ -731,25 +681,75 @@
         '<h3>' + escapeHtml(material.title) + '</h3>' +
         '<p class="material-subtitle">' + escapeHtml(material.subtitle) + '</p>' +
         '<p class="material-desc">' + escapeHtml(material.description) + '</p>' +
-        '<div class="material-footer">' +
-          '<span class="material-meta">' + escapeHtml(meta.join(' · ')) + '</span>' +
-          '<a class="btn btn-sm ' + (material.featured ? 'btn-primary' : 'btn-ghost') + '" href="' + escapeHtml(href) + '"' + attrs + '>' + escapeHtml(label) + ' ' + icon + '</a>' +
-        '</div>' +
+        footer +
       '</article>';
     }
 
+    function materialsCollapseHtml(title, description, items) {
+      var cards = items.map(function (material) {
+        return materialCardHtml(material, true);
+      }).join('');
+      var count = items.length + (items.length === 1 ? ' archivo' : ' archivos');
+      return '<details class="materials-collapse">' +
+        '<summary><span>' + escapeHtml(title) + '</span><small>' + count + '</small></summary>' +
+        '<div class="materials-collapse-body">' +
+          (description ? '<p>' + escapeHtml(description) + '</p>' : '') +
+          '<div class="materials-grid">' + cards + '</div>' +
+        '</div>' +
+      '</details>';
+    }
+
     if (materialsEl) {
-      var regularMaterials = course.materials.filter(function (material) {
-        return material.group !== 'parciales';
+      var tallerMaterials = course.materials.filter(function (material) {
+        return normalize(material.tag).indexOf('taller') !== -1;
       });
       var parcialMaterials = course.materials.filter(function (material) {
         return material.group === 'parciales';
       });
+      var regularMaterials = course.materials.filter(function (material) {
+        return material.group !== 'parciales' &&
+          material.kind !== 'anchor' &&
+          normalize(material.tag).indexOf('taller') === -1 &&
+          normalize(material.tag).indexOf('indice') === -1;
+      });
 
-      var materialsHtml = regularMaterials.map(materialCardHtml).join('');
+      // El sitio del curso queda justo debajo de la tarjeta del plan de estudios.
+      var planIndex = -1;
+      var siteIndex = -1;
+      regularMaterials.forEach(function (material, index) {
+        var tag = normalize(material.tag);
+        if (planIndex === -1 && tag.indexOf('plan') !== -1) planIndex = index;
+        if (siteIndex === -1 && tag.indexOf('sitio') !== -1) siteIndex = index;
+      });
+      if (planIndex !== -1 && siteIndex !== -1 && siteIndex > planIndex + 1) {
+        var siteMaterial = regularMaterials.splice(siteIndex, 1)[0];
+        regularMaterials.splice(planIndex + 1, 0, siteMaterial);
+      }
+
+      var talleresHtml = tallerMaterials.length
+        ? materialsCollapseHtml('Talleres', 'Seis talleres de práctica para acompañar los temas del curso.', tallerMaterials)
+        : '';
+      var talleresRendered = false;
+
+      var materialsHtml = regularMaterials.map(function (material) {
+        var html = materialCardHtml(material);
+        if (!talleresRendered && talleresHtml && normalize(material.tag).indexOf('sitio') !== -1) {
+          html += talleresHtml;
+          talleresRendered = true;
+        }
+        return html;
+      }).join('');
+
+      if (talleresHtml && !talleresRendered) {
+        materialsHtml += talleresHtml;
+      }
+
       if (parcialMaterials.length) {
-        materialsHtml += '<div class="materials-subhead"><h3>Parciales de años anteriores</h3><p>Exámenes reales del curso para practicar con tiempo y reconocer los temas que más se repiten. Cada archivo incluye el enunciado completo; las soluciones no están publicadas.</p></div>';
-        materialsHtml += parcialMaterials.map(materialCardHtml).join('');
+        materialsHtml += materialsCollapseHtml(
+          'Parciales',
+          'Exámenes reales del curso para practicar con tiempo y reconocer los temas que más se repiten. Cada archivo incluye el enunciado completo; las soluciones no están publicadas.',
+          parcialMaterials
+        );
       }
       materialsEl.innerHTML = materialsHtml;
     }
@@ -786,7 +786,7 @@
     renderOfficial();
     renderProgram();
     renderPlan();
-    applyFilters();
+    applySearch();
     initReveal();
   }
 
@@ -829,7 +829,7 @@
 
     var courseId = document.body.getAttribute('data-course');
     if (courseId && DATA && DATA.courses && DATA.courses[courseId]) {
-      initCourse(DATA.courses[courseId], DATA);
+      initCourse(DATA.courses[courseId]);
       initCourseTabs();
     } else {
       initHome();

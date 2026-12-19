@@ -527,7 +527,7 @@ window.COURSE_DATA = {
           "week": "S1–S4",
           "indexRef": "Cálculo: S1–S4 (arranque)",
           "cross": "Cubierto",
-          "note": "Alineado con la ruta de arranque del index: S1 álgebra, S2–S3 funciones/exp/log/trig, S4 diagnóstico.",
+          "note": "Cubre todo el capítulo 1; se ajusta el orden de algunas secciones a S2/S3.",
           "topics": [
             {
               "num": "0.1",
@@ -1365,19 +1365,6 @@ window.COURSE_DATA = {
           "note": "La base cubre lógica proposicional y una introducción a demostraciones; se complementa con cuantificadores, métodos de demostración e inducción, que están en el PDF UNAL y en el index.",
           "topics": [
             {
-              "num": "1.1",
-              "title": "La crisis de los fundamentos",
-              "when": "Opcional",
-              "status": "Pendiente",
-              "week": "—",
-              "source": "Contexto histórico; no está en el PDF UNAL ni en el index",
-              "indexRef": "Sin equivalente en el index",
-              "cross": "Opcional / fuera de ruta",
-              "note": "Introducción histórica de otra fuente; no es necesaria para el curso. Si quieres, léela en 15 min; no le quites tiempo a lógica.",
-              "optional": true,
-              "tag": "opcional"
-            },
-            {
               "num": "1.2",
               "title": "Cálculo proposicional: operadores, tablas de verdad, tautologías",
               "when": "Semana 1",
@@ -1850,6 +1837,17 @@ window.COURSE_DATA = {
           "buttonLabel": "Descargar notas"
         },
         {
+          "id": "libro-epp",
+          "title": "Matemáticas discretas con aplicaciones",
+          "subtitle": "Susanna S. Epp · 4.ª edición · Cengage Learning",
+          "tag": "Libro de consulta",
+          "description": "Texto de consulta para lógica, demostraciones y relaciones.",
+          "icon": "book",
+          "url": "https://bibliotecavirtual8denovpinas.wordpress.com/wp-content/uploads/2020/08/matematicas-discretas-con-aplicaciones-epp-4ta-edicion-2.pdf",
+          "external": true,
+          "buttonLabel": "Visitar sitio"
+        },
+        {
           "id": "sitio",
           "title": "Sitio del curso · Google Sites",
           "subtitle": "CURSO: Fundamentos de Matemáticas · UNAL Sede Manizales",
@@ -1999,13 +1997,6 @@ window.COURSE_DATA = {
           "note": "Bibliografía del índice oficial de la asignatura."
         },
         {
-          "author": "Susanna S. Epp",
-          "title": "Matemáticas discretas con aplicaciones",
-          "detail": "4.ª edición · Cengage Learning",
-          "tag": "Consulta",
-          "note": "Texto de consulta para lógica, demostraciones y relaciones."
-        },
-        {
           "author": "Gonzalo Medina Arellano",
           "title": "Fundamentos de matemáticas. Notas de clase",
           "detail": "Departamento de Matemáticas y Estadística · UNAL",
@@ -2017,9 +2008,9 @@ window.COURSE_DATA = {
       ],
       "stats": {
         "units": 4,
-        "topics": 31,
+        "topics": 30,
         "pdfs": 8,
-        "materials": 12,
+        "materials": 13,
         "weeks": 22
       }
     }

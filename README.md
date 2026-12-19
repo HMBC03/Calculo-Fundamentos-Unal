@@ -1,6 +1,6 @@
 # Matemáticas UNAL · Cálculo Diferencial y Fundamentos
 
-Sitio estático de apoyo para los cursos **Cálculo Diferencial** y **Fundamentos de Matemáticas** de la Universidad Nacional de Colombia. Reúne el plan de estudios, la ruta semanal 2027-1, el avance personal, los materiales descargables y la bibliografía de cada curso.
+Sitio estático de apoyo para los cursos **Cálculo Diferencial** y **Fundamentos de Matemáticas** de la Universidad Nacional de Colombia. Reúne el plan de estudios ordenado, el avance personal, los materiales descargables y la bibliografía de cada curso.
 
 No usa frameworks, dependencias externas ni paso de compilación: es HTML, CSS y JavaScript que se publica tal cual en GitHub Pages.
 
@@ -9,8 +9,8 @@ No usa frameworks, dependencias externas ni paso de compilación: es HTML, CSS y
 | Página | Contenido |
 | --- | --- |
 | `index.html` | Presentación, tarjetas de los cursos, ruta de estudio y enlaces oficiales. |
-| `calculo.html` | Índice de Cálculo Diferencial: 5 unidades, 35 temas, ruta de 22 semanas, 9 materiales y bibliografía. |
-| `fundamentos.html` | Índice de Fundamentos: 4 unidades, 31 temas, ruta de 22 semanas, 12 materiales (8 PDF, incluidos libro base, notas de clase y 6 parciales) y bibliografía. |
+| `calculo.html` | Índice de Cálculo Diferencial: 5 unidades, 35 temas, 9 materiales y bibliografía. |
+| `fundamentos.html` | Índice de Fundamentos: 4 unidades, 30 temas, 13 materiales (8 PDF, incluidos libro base, notas de clase y 6 parciales) y bibliografía. |
 | `404.html` | Página de error con navegación de regreso a los cursos. |
 
 ## Estructura
@@ -49,13 +49,12 @@ Luego abre <http://localhost:8000/>.
 
 ## Funcionalidad
 
-- **Plan de estudios** por unidades y temas, con referencia bibliográfica, semana sugerida y notas.
-- **Ruta semanal** de 22 semanas con el tema paralelo del otro curso y filtros por etapa (arranque, semestre, exámenes).
+- **Plan de estudios ordenado** por unidades y temas desplegables (comprimidos por defecto), con referencia bibliográfica, semana sugerida y notas. El estado abierto/cerrado de cada unidad se guarda en `localStorage` (`unal-plan-open-v1:<curso>`).
 - **Avance personal**: cada tema se marca como `Pendiente`, `En proceso` o `Dominado`. Se guarda en `localStorage` con la clave `unal-progress-v1:<curso>`; no se envía a ningún servidor. El botón «Restablecer avance» borra solo el progreso del curso abierto.
-- **Buscador y filtros** de temas por texto o estado.
-- **Materiales** descargables y bibliografía con enlaces legales cuando existen.
+- **Buscador** de temas por texto.
+- **Materiales** descargables en una columna lateral junto al plan, con talleres y parciales en desplegables, y bibliografía con enlaces legales cuando existen.
 - **Tema claro/oscuro** persistente (`unal-theme`) y diseño responsive.
-- **Pestañas de curso por vistas**: solo se muestra una sección a la vez (plan, ruta, materiales o bibliografía), con enlaces directos por hash, historial del navegador y transición entre páginas.
+- **Pestañas de curso por vistas**: solo se muestra una sección a la vez (plan o bibliografía), con enlaces directos por hash, historial del navegador y transición entre páginas.
 
 ## Datos
 
@@ -72,7 +71,7 @@ Para actualizar contenidos, edita `js/data.js` respetando la estructura existent
 
 - Se publican documentos oficiales del curso, talleres y parciales de años anteriores como material de apoyo académico de uso libre, y con autorización de algunos docentes.
 - Las notas de clase de Gonzalo Medina se publican como material de apoyo del curso.
-- El libro *Matemáticas discretas con aplicaciones* de S. Epp, presente en la carpeta local `Material de apoyo`, no se distribuye aquí por derechos de autor.
+- El libro *Matemáticas discretas con aplicaciones* de S. Epp se muestra como referencia en el panel de materiales, sin enlace de descarga, por derechos de autor.
 - Si eres titular de derechos sobre algún documento publicado y consideras que no debe estar disponible, abre un issue en el repositorio para retirarlo.
 
 ## Publicación en GitHub Pages
