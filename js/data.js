@@ -527,7 +527,7 @@ window.COURSE_DATA = {
           "week": "S1–S4",
           "indexRef": "Cálculo: S1–S4 (arranque)",
           "cross": "Cubierto",
-          "note": "Cubre todo el capítulo 1; se ajusta el orden de algunas secciones a S2/S3.",
+          "note": "Refuerzo de álgebra, ecuaciones, inecuaciones, trigonometría y un diagnóstico de precálculo.",
           "topics": [
             {
               "num": "0.1",
@@ -606,7 +606,7 @@ window.COURSE_DATA = {
           "week": "S2–S3",
           "indexRef": "Cálculo: S2–S3",
           "cross": "Cubierto",
-          "note": "La base cubre todo el capítulo 1; se ajusta el orden de algunas secciones a S2/S3.",
+          "note": "Funciones, modelos, transformaciones, composición, funciones exponenciales, logarítmicas e inversas.",
           "topics": [
             {
               "num": "1.1",
@@ -737,7 +737,7 @@ window.COURSE_DATA = {
           "week": "S5–S11",
           "indexRef": "Cálculo: S5–S11",
           "cross": "Cubierto + adelanto",
-          "note": "La base adelanta 2.1–2.4 a la Semana 4 de vacaciones; el index los ubica en S5–S9. Se añade la definición épsilon-delta (S7), que faltaba.",
+          "note": "Límites, continuidad, definición de derivada y análisis de funciones a partir de sus derivadas.",
           "topics": [
             {
               "num": "2.1",
@@ -868,7 +868,7 @@ window.COURSE_DATA = {
           "week": "S12–S16",
           "indexRef": "Cálculo: S12–S16",
           "cross": "Cubierto + faltante",
-          "note": "La base cubre 3.1–3.6 y 3.9; se añade aproximación lineal y diferenciales (Stewart 3.10, S16).",
+          "note": "Reglas de derivación para funciones algebraicas, trigonométricas, exponenciales y logarítmicas, incluidas la regla de la cadena y la derivación implícita.",
           "topics": [
             {
               "num": "3.1",
@@ -934,7 +934,7 @@ window.COURSE_DATA = {
           "week": "S15, S18–S21",
           "indexRef": "Cálculo: S15, S18–S21",
           "cross": "Cubierto + faltante",
-          "note": "La base cubre 4.1–4.7 y 4.9; se añade el método de Newton (Stewart 4.8, S21).",
+          "note": "Razones de cambio relacionadas, extremos, concavidad, trazado de curvas, optimización, método de Newton y antiderivadas.",
           "topics": [
             {
               "num": "4.1",
@@ -1362,7 +1362,7 @@ window.COURSE_DATA = {
           "week": "S1–S2, S4–S8, S11–S13",
           "indexRef": "Fundamentos: S1–S14 (BoP 2.1–2.10, caps. 4–9, 10.1–10.4)",
           "cross": "Complementado",
-          "note": "La base cubre lógica proposicional y una introducción a demostraciones; se complementa con cuantificadores, métodos de demostración e inducción, que están en el PDF UNAL y en el index.",
+          "note": "Lógica proposicional, sistemas formales, cuantificadores, métodos de demostración, inducción matemática y buen orden.",
           "topics": [
             {
               "num": "1.2",
@@ -1532,7 +1532,7 @@ window.COURSE_DATA = {
           "week": "S3 y S9",
           "indexRef": "Fundamentos: S3 Conjuntos (BoP cap. 1), S9 Demostraciones con conjuntos (BoP cap. 8)",
           "cross": "Cubierto + ajuste",
-          "note": "La base cubre operaciones, partes, producto cartesiano y familias indexadas. Se reubica en S3 (index) y se añade demostraciones con conjuntos (S9). Ojo: el PDF UNAL es intuitivo, no axiomático ZF.",
+          "note": "Axiomas y operaciones entre conjuntos, producto cartesiano, familias indexadas, demostraciones con conjuntos y números reales.",
           "topics": [
             {
               "num": "2.1",
@@ -1624,7 +1624,7 @@ window.COURSE_DATA = {
           "week": "S14–S15 (orden: solo PDF)",
           "indexRef": "Fundamentos: S14–S15",
           "cross": "Reubicado + ampliación",
-          "note": "La base lo ponía en S3 y no incluía propiedades de las relaciones; el index lo ubica en S14–S15. Las relaciones de orden (L17–L18) están en el PDF UNAL pero no en el index.",
+          "note": "Relaciones binarias, propiedades, relaciones de equivalencia, particiones y relaciones de orden.",
           "topics": [
             {
               "num": "3.1",
@@ -1690,7 +1690,7 @@ window.COURSE_DATA = {
           "week": "S16, S18–S21",
           "indexRef": "Fundamentos: S16, S18–S21",
           "cross": "Reubicado + complementado",
-          "note": "La base ponía funciones en S4; el index las ve en S16 y S18–S20. Se añade concepto de función (L19), cardinalidad completa (L24–L26) y épsilon-delta (S21); recursión (L20) y productos generalizados se ajustan.",
+          "note": "Funciones, composición e inversión, imágenes directa e inversa, cardinalidad, definiciones recursivas y demostraciones épsilon-delta.",
           "topics": [
             {
               "num": "4.0",
